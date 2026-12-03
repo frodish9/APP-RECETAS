@@ -1,0 +1,19 @@
+# Dependencias
+node_modules/
+
+# Compilaciones
+dist/
+dist-server/
+
+# Variables de entorno y secretos (nunca subir a GitHub)
+.env
+.env.local
+.env.*.local
+
+# Registros y temporales
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+coverage/
+.vitest/
