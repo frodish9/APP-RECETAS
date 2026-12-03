@@ -1,132 +1,94 @@
-# APP-RECETAS
+# RecetaLink
 
-App Expo + Supabase para guardar recetas en video.
+**Tu recetario personal y editorial para guardar recetas de Instagram, TikTok, YouTube, Facebook, X, Pinterest y blogs de cocina — sin cuentas, sin contraseñas y listo para cocinar en el móvil o en el ordenador.**
 
-## 1) Variables `.env`
+---
 
-Este proyecto ya incluye `.env` con:
+## ¿Qué puedes hacer con RecetaLink?
 
-```env
-EXPO_PUBLIC_SUPABASE_URL=https://wrhmzxjvkkwjukgkajfu.supabase.co
-EXPO_PUBLIC_SUPABASE_ANON_KEY=sb_publishable_tUGodnUMqhnnDfENB69g0A_LHPQEYK4
-```
+- **Importar enlaces en segundos:** pega el enlace de cualquier reel, vídeo o blog de cocina. RecetaLink detecta automáticamente de qué red social viene y extrae ingredientes, cantidades, pasos y tiempos.
+- **3 ejemplos de prueba rápida en 1 clic:** prueba la app nada más abrirla sin buscar enlaces.
+- **Asistente anti-bloqueo:** si Instagram o Facebook piden iniciar sesión para leer una publicación, la app te abre una cajita sencilla donde solo tienes que copiar y pegar la descripción del post.
+- **Funciona gratis y sin claves (API keys):** trae un motor culinario propio integrado. Si algún día quieres potenciarlo con **Google Gemini** u **OpenAI**, puedes introducir tu clave desde el botón **Ajustes** (⚙️) dentro de la propia app, sin tocar código.
+- **Cocina paso a paso sin distracciones:**
+  - Cambia el número de raciones (`−` / `+`) y las cantidades se recalculan automáticamente con fracciones limpias (`½`, `¼`, `1 ½`).
+  - Marca los ingredientes que ya tienes preparados.
+  - Temporizadores integrados en cada paso con aviso sonoro.
+  - **Modo Cocina a pantalla completa** con letra grande y pantalla siempre encendida en el móvil.
+  - Edita cualquier receta o crea tus recetas familiares desde cero.
+- **Lista de la compra inteligente:** agrupa los ingredientes por pasillos del supermercado, suma cantidades repetidas y te deja copiar la lista en 1 clic lista para pegar en **WhatsApp**.
+- **Tus recetas siempre tuyas:** todo se guarda automáticamente en tu navegador y puedes descargar o restaurar una **copia de seguridad `.json`** cuando quieras.
+- **Instalable en tu móvil (PWA):** puedes añadirla a la pantalla de inicio de tu iPhone o Android como si fuera una app de la tienda.
 
-> Nota: aunque te pasaron URL con `/rest/v1/`, el cliente la normaliza automáticamente para que `supabase-js` funcione bien.
+---
 
-## 2) Cliente Supabase funcional
+## Cómo arrancarla en tu ordenador (sin saber programar)
 
-- `src/lib/supabase.ts` crea el cliente con `createClient`.
-- Usa `AsyncStorage` para persistir sesión en móvil.
+Solo necesitas instalar un programa gratuito llamado **Node.js** una única vez.
 
-## 3) Autenticación email/password
+### Paso 1 — Instalar Node.js
+1. Entra en [https://nodejs.org](https://nodejs.org) y descarga la versión recomendada (**LTS**).
+2. Instálala pulsando «Siguiente» hasta terminar (como cualquier otro programa).
 
-- `AuthScreen` permite registro (`signUp`) e inicio de sesión (`signInWithPassword`).
-- `ProfileScreen` permite cerrar sesión (`signOut`).
+### Paso 2 — Descargar RecetaLink
+1. En la página de este repositorio en GitHub, pulsa el botón verde **Code** y elige **Download ZIP**.
+2. Descomprime la carpeta en tu ordenador (por ejemplo, en el Escritorio).
 
-## 4) Navegación protegida por sesión
+### Paso 3 — Abrir y encender la app
+1. Abre la carpeta que descomprimiste:
+   - **En Windows:** haz clic derecho dentro de la carpeta y elige **Abrir en Terminal**.
+   - **En Mac:** abre la app **Terminal**, escribe `cd ` (con un espacio al final), arrastra la carpeta dentro de la ventana y pulsa Enter.
+2. Escribe este comando la primera vez para instalar todo lo necesario y pulsa **Enter**:
+   ```bash
+   npm install
+   ```
+3. Cuando termine (tarda unos 30 segundos), arranca RecetaLink escribiendo:
+   ```bash
+   npm run dev
+   ```
+4. Abre tu navegador (Chrome, Safari o Edge) y entra en:
+   ```text
+   http://localhost:5173
+   ```
 
-- `app/_layout.tsx` usa `SessionProvider` + `NavigationGate`.
-- Sin sesión: va a `auth`.
-- Con sesión: entra a tabs.
+¡Listo! Ya puedes importar recetas, cocinar y usar tu lista de la compra.
 
-## 5) CRUD real de `recipes`
+---
 
-- `RecipesScreen`:
-  - `SELECT` lista recetas del usuario.
-  - `INSERT` crea receta.
-  - `DELETE` elimina receta.
+## Cómo subirla a Internet gratis para usarla desde tu móvil
 
-## 6) Tablas de base de datos
+Si quieres tener tu propia web de RecetaLink abierta las 24 horas en Internet (por ejemplo `https://mi-recetalink.onrender.com`) y poder instalarla en tu móvil:
 
-Archivo: `supabase/schema.sql`
+### Opción más sencilla: Render (plan gratuito)
+1. Crea una cuenta gratuita en [https://render.com](https://render.com) entrando con tu cuenta de **GitHub**.
+2. Pulsa **New +** → **Web Service**.
+3. Selecciona tu repositorio **APP-RECETAS**.
+4. Rellena únicamente estos dos campos:
+   - **Build Command:** `npm install && npm run build`
+   - **Start Command:** `npm start`
+5. Elige el plan **Free** y pulsa **Create Web Service**.
+6. Espera unos 2 minutos: Render te dará una dirección `https://...onrender.com`.
 
-Incluye:
-- `profiles`
-- `recipes`
-- `ingredients`
-- `mealplans`
-- `shopping_lists`
-- Trigger para crear `profiles` al registrar usuario en `auth.users`
-- RLS + policies por dueño.
+### Instalarla en tu móvil como app (PWA)
+- **En Android (Chrome):** abre tu enlace, pulsa el botón **Instalar app** arriba a la derecha (o el menú `⋮` → *Añadir a la pantalla de inicio*).
+- **En iPhone (Safari):** abre tu enlace, pulsa el botón **Compartir** (cuadrado con flecha hacia arriba) y toca **Añadir a pantalla de inicio**.
 
-## 7) Ejecutar con Expo
+---
+
+## Opciones avanzadas (totalmente opcionales)
+
+- **Activar Google Gemini u OpenAI:** no hace falta tocar ningún archivo. Pulsa el icono de engranaje **⚙️ Ajustes** dentro de la app, elige el proveedor y pega tu API key.
+- **Mejorar vídeos con `yt-dlp`:** si ejecutas la app en tu ordenador o servidor y tienes instalado `yt-dlp`, RecetaLink lo usará automáticamente cuando haga falta leer metadatos de vídeos.
+- **Variables de entorno en servidor:** puedes copiar `.env.example` como `.env` si deseas guardar claves en el servidor (nunca subas `.env` a GitHub).
+- **Base de datos en la nube (futuro):** el archivo `supabase/schema.sql` incluye un esquema completo con políticas de seguridad RLS por si algún día decides añadir cuentas de usuario en Supabase.
+
+---
+
+## Comandos útiles de verificación
 
 ```bash
-npm install
-npm run start
+npm run typecheck   # Comprueba que no haya errores de tipos
+npm test            # Ejecuta los tests automáticos con Vitest
+npm run build       # Compila la app lista para subir a Internet
+npm start           # Arranca la versión compilada de producción
 ```
-
-Para abrir en dispositivos/simulador:
-
-```bash
-npm run android
-npm run ios
-npm run web
-```
-Implementación inicial funcional conectada a Supabase.
-
-## Incluye
-
-- Auth con email/password (login + registro).
-- Navegación protegida por sesión.
-- Persistencia de sesión móvil con `AsyncStorage`.
-- CRUD básico de recetas contra tabla real de Supabase.
-- Esquema SQL con tablas: `profiles`, `recipes`, `ingredients`, `mealplans`, `shopping_lists`.
-
-## Variables de entorno
-
-Crear `.env`:
-
-```
-EXPO_PUBLIC_SUPABASE_URL=...
-EXPO_PUBLIC_SUPABASE_ANON_KEY=...
-```
-
-## Ejecutar
-
-```bash
-npm install
-npm run start
-```
-
-## Flujo
-
-1. Usuario abre app y ve auth si no hay sesión.
-2. Hace login/registro.
-3. Entra a tabs protegidos.
-4. Crea y elimina recetas en Supabase en tiempo real de lectura manual (fetch después de mutar).
-App móvil moderna para guardar, organizar y planificar recetas en video desde RRSS.
-
-## Stack inicial
-
-- **Mobile frontend**: React Native + Expo Router (preparado para escalar a web).
-- **Backend**: Supabase (Auth, Postgres, RLS).
-- **Diseño**: navegación principal tipo feed (inspiración TikTok/Pinterest).
-
-## Estructura creada
-
-- `app/`: rutas y navegación principal.
-- `src/features/auth`: pantallas de autenticación y perfil.
-- `src/features/recipes`: feed, biblioteca de recetas y planner.
-- `src/lib`: cliente de Supabase y contexto de sesión.
-- `supabase/schema.sql`: esquema inicial de base de datos.
-
-## Navegación principal (tabs)
-
-1. **Inicio**: feed de recetas en video guardadas/recomendadas.
-2. **Recetas**: buscador y categorías.
-3. **Planner**: calendario diario/semanal/mensual + menú semanal + lista compra.
-4. **Perfil**: cuenta, suscripción free/premium y ajustes.
-
-## Autenticación (base)
-
-- Cliente Supabase configurado para sesión persistente.
-- Contexto global para escuchar cambios de sesión.
-- Pantalla inicial `AuthScreen` para login/registro/OAuth.
-
-## Próximos pasos sugeridos
-
-- Crear UI real de tarjeta de receta (thumbnail, título, plataforma y CTA).
-- Implementar parsing/extracción con Edge Functions + IA para ingredientes/pasos.
-- Completar políticas RLS restantes por tabla hija.
-- Añadir pasarela de pagos para premium (Stripe).
