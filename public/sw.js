@@ -1,4 +1,4 @@
-const CACHE_NAME = 'recetalink-v1';
+const CACHE_NAME = 'recetalink-v2';
 const STATIC_ASSETS = [
   '/',
   '/manifest.webmanifest',
@@ -8,6 +8,7 @@ const STATIC_ASSETS = [
   '/images/recipes/pasta-limon-ricotta.jpg',
   '/images/recipes/salmon-miel-mostaza.jpg',
   '/images/recipes/tarta-queso-vasca.jpg',
+  '/images/recipes/tacos-coliflor-chipotle.jpg',
 ];
 
 self.addEventListener('install', (event) => {
@@ -34,7 +35,8 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (request.mode === 'navigate') {
+  const acceptHeader = request.headers.get('accept') || '';
+  if (request.mode === 'navigate' && acceptHeader.includes('text/html')) {
     event.respondWith(
       fetch(request)
         .then((res) => {

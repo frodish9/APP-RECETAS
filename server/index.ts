@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import cors from 'cors';
@@ -9,6 +10,20 @@ import { runRecipeExtraction } from './lib/extractor.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+function resolveStaticDistDir(): string | null {
+  const candidates = [
+    path.resolve(__dirname, '../../dist'),
+    path.resolve(__dirname, '../dist'),
+    path.resolve(process.cwd(), 'dist'),
+  ];
+  for (const dir of candidates) {
+    if (fs.existsSync(path.join(dir, 'index.html'))) {
+      return dir;
+    }
+  }
+  return null;
+}
 
 export function createApp() {
   const app = express();
@@ -62,12 +77,14 @@ export function createApp() {
 
   // Serve built Vite SPA in production
   if (process.env.NODE_ENV === 'production') {
-    const distDir = path.resolve(__dirname, '../../dist');
-    app.use(express.static(distDir));
-    app.get('*', (req, res, next) => {
-      if (req.path.startsWith('/api/')) return next();
-      res.sendFile(path.join(distDir, 'index.html'));
-    });
+    const distDir = resolveStaticDistDir();
+    if (distDir) {
+      app.use(express.static(distDir));
+      app.get('*', (req, res, next) => {
+        if (req.path.startsWith('/api/')) return next();
+        res.sendFile(path.join(distDir, 'index.html'));
+      });
+    }
   }
 
   return app;
