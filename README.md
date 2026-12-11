@@ -55,19 +55,22 @@ Solo necesitas instalar un programa gratuito llamado **Node.js** una única vez.
 
 ---
 
-## Cómo subirla a Internet gratis para usarla desde tu móvil
+## Cómo subirla a Internet gratis para usarla siempre desde tu móvil
 
-Si quieres tener tu propia web de RecetaLink abierta las 24 horas en Internet (por ejemplo `https://mi-recetalink.onrender.com`) y poder instalarla en tu móvil:
+### Opción 1 (Recomendada): Vercel (gratis, instantánea y siempre despierta)
+1. Entra en [https://vercel.com](https://vercel.com) con tu cuenta de **GitHub**.
+2. Pulsa **Add New…** → **Project**.
+3. Busca tu repositorio **APP-RECETAS** y pulsa **Import**.
+4. No hace falta cambiar ningún ajuste (ya incluye `vercel.json` y los endpoints `/api/*` configurados). Pulsa **Deploy**.
+5. En 1 minuto tendrás tu enlace `https://...vercel.app` siempre activo.
 
-### Opción más sencilla: Render (plan gratuito)
-1. Crea una cuenta gratuita en [https://render.com](https://render.com) entrando con tu cuenta de **GitHub**.
-2. Pulsa **New +** → **Web Service**.
-3. Selecciona tu repositorio **APP-RECETAS**.
-4. Rellena únicamente estos dos campos:
+### Opción 2: Render (plan gratuito)
+1. Entra en [https://render.com](https://render.com) con tu cuenta de **GitHub**.
+2. Pulsa **New +** → **Web Service** y selecciona **APP-RECETAS**.
+3. Rellena únicamente estos dos campos:
    - **Build Command:** `npm install && npm run build`
    - **Start Command:** `npm start`
-5. Elige el plan **Free** y pulsa **Create Web Service**.
-6. Espera unos 2 minutos: Render te dará una dirección `https://...onrender.com`.
+4. Elige el plan **Free** y pulsa **Create Web Service**.
 
 ### Instalarla en tu móvil como app (PWA)
 - **En Android (Chrome):** abre tu enlace, pulsa el botón **Instalar app** arriba a la derecha (o el menú `⋮` → *Añadir a la pantalla de inicio*).
